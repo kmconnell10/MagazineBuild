@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Plan Before You Build</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE everyday: a classroom guide students read and come back to
+   IDEA a printed student magazine: numbered sections, one colour per tool, the Paws & Claws example running through
+   PICTURE the 7-step route at the top; inside, the real site map, wireframe, swatches and devices drawn in HTML
+   COLOUR white, ink, blue for planning, burnt orange for the site map, teal for the brand kit, purple for personas
+   TYPE Space Grotesk headings + Atkinson Hyperlegible Next text
+   LAYOUT laptop: title band, then the route in a 7-column strip, sticky section menu; phone: everything stacks, menu scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141d);--ink:light-dark(#1B1F2A,#E9ECF2);--muted:light-dark(#3A4150,#B7BECB);--line:light-dark(#D6DAE2,#2C3342);--blue:light-dark(#1F4FC2,#8FB0FF);--orange:light-dark(#A63A0A,#F2A57E);--teal:light-dark(#0F766E,#5ED1C2);--purple:light-dark(#6D28D9,#C9AEFF);--grey:light-dark(#8A919E,#6E7686);--code:light-dark(#1B1F2A,#0A0D14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Verdana,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;margin-top:28px;margin-bottom:10px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin-bottom:6px}
+code,pre{font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.tint{background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.hero{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.hero p.lead{font-size:clamp(18px,2vw,22px);max-width:760px;margin-top:16px}
+.hero .ex{font-size:16px;opacity:.92;margin-top:18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:thin}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:15px;font-weight:700;padding:9px 14px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+nav a:hover,nav a:focus-visible{border-color:var(--c,var(--ink))}
+nav a b{color:var(--c,var(--ink));margin-right:6px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:22px}
+.stop{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.stop .n{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--c)}
+.stop b{font-size:16px;line-height:1.25}
+.stop span{font-size:14px;color:var(--muted);line-height:1.35}
+.also{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.also a{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.also small{display:block;font-weight:700;color:var(--c);font-size:14px}
+.also b{display:block}
+.also span{font-size:15px;color:var(--muted)}
+.kick{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px}
+.sec .head{max-width:820px;margin-bottom:24px}
+.sec .head p{font-size:19px;margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border-radius:16px;padding:22px 24px;background:color-mix(in srgb,var(--c,var(--ink)) 8%,var(--bg))}
+.card h3:first-child{margin-top:0}
+.outline{border:2px solid var(--c,var(--line));border-radius:16px;padding:20px 22px}
+.dark{background:var(--code);color:#E9ECF2;border-radius:16px;padding:22px 24px}
+.dark h3{margin-top:0}
+.prompt{font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-size:15px;line-height:1.5;background:color-mix(in srgb,var(--ink) 6%,var(--bg));border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.dark .prompt{background:#ffffff14;color:#E9ECF2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+pre{background:var(--code);color:#E9ECF2;border-radius:16px;padding:22px;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+pre .h{color:#8FB0FF;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw div{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sw i{display:block;height:56px;border-radius:10px;border:2px solid var(--line)}
+.logo{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.logo svg{flex:0 0 64px}
+.logo b{font-size:24px;color:var(--teal);display:block;font-family:'Space Grotesk',sans-serif}
+.tree{display:flex;flex-direction:column;align-items:center}
+.node{border:2px solid var(--orange);border-radius:12px;padding:10px 18px;font-weight:700;background:var(--bg);text-align:center}
+.node.home{background:var(--orange);color:var(--bg)}
+.node.leaf{border-color:var(--ink);font-weight:400;font-size:15px;padding:8px 12px}
+.trunk{width:2px;height:22px;background:var(--ink)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;border-top:2px solid var(--ink);position:relative}
+.branch{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:20px;position:relative}
+.branch::before{content:"";position:absolute;top:0;left:50%;width:2px;height:20px;background:var(--ink)}
+.kids{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;position:relative}
+.kids::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--ink)}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.steps4 div{border-top:4px solid var(--c);padding-top:12px}
+.steps4 b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.mock{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg)}
+.mock .bar{height:26px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-bottom:2px solid var(--ink)}
+.mock .in{padding:18px;display:flex;flex-direction:column;gap:12px}
+.wf{position:relative;border:2px solid var(--grey);border-radius:6px;padding:10px 12px;font-weight:700;font-size:14px}
+.wf .num{position:absolute;right:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--bg);font-size:14px;display:flex;align-items:center;justify-content:center}
+.x{background:color-mix(in srgb,var(--ink) 4%,var(--bg)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%238A919E' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wcards div{border:2px solid var(--grey);border-radius:6px;padding:8px;font-size:13px;font-weight:700}
+.wcards i{display:block;height:64px;border:1px solid var(--line);margin-bottom:6px}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.formula div{flex:1 1 150px;border-radius:12px;padding:14px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.formula span{display:block;font-size:14px;color:var(--muted)}
+.formula em{align-self:center;font-style:normal;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700}
+.checks{list-style:none;padding:0}
+.checks li{display:flex;gap:10px}
+.checks li::before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border:2px solid currentColor;border-radius:4px}
+.pour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pour .outline{border-color:var(--line)}
+.letter{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.letter span{flex:0 0 52px;height:52px;border-radius:12px;background:var(--c);color:var(--bg);font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.letter b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}
+.try{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-radius:8px;padding:10px 12px;font-size:16px;margin:0}
+.contrast{display:flex;gap:12px}
+.contrast div{flex:1;border-radius:10px;padding:14px;font-weight:700}
+.devices{display:flex;gap:28px;align-items:flex-end;justify-content:center;flex-wrap:wrap;padding:24px;border-radius:16px;background:color-mix(in srgb,var(--teal) 9%,var(--bg))}
+.dev{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px}
+.scr{border:3px solid var(--ink);background:var(--bg);padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.scr i{display:block;border:2px solid var(--grey);border-radius:4px;height:30px}
+.scr .hero2{height:50px;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.moves div{border-top:6px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg));border-radius:4px 4px 14px 14px;padding:18px}
+.moves b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px}
+.moves span{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+@media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}.also,.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cols,.pour{grid-template-columns:minmax(0,1fr)}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.also,.moves,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.branches{grid-template-columns:minmax(0,1fr);border-top:0}.branch::before{display:none}.branch{padding-top:12px}.trunk{display:none}table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Plan before you build</h1>
+<p class="lead">Builders don't start with bricks. They start with notes, a map and a blueprint. Your digital magazine needs the same three things, plus a brand kit, before you start building pages in Sketch Lab.</p>
+<p class="ex">Every section uses one example project: Paws &amp; Claws Weekly, a pet magazine for middle schoolers.</p>
+<p style="margin-top:18px"><a href="https://claude.ai/artifact/NLXz8RjrqeFfpRWVAeSSmw" style="display:inline-block;background:#F5B935;color:#1B1F2A;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px">See the finished sample magazine</a></p>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="in">
+<a href="#big-picture"><b>1</b>Big picture</a>
+<a href="#brand-kit" style="--c:var(--teal)"><b>2</b>Brand kit</a>
+<a href="#planning" style="--c:var(--blue)"><b>3</b>planning.md</a>
+<a href="#site-map" style="--c:var(--orange)"><b>4</b>Site map</a>
+<a href="#wireframes"><b>5</b>Wireframes</a>
+<a href="#sketch-lab"><b>6</b>Sketch Lab</a>
+<a href="#personas" style="--c:var(--purple)"><b>A</b>Personas</a>
+<a href="#pour" style="--c:var(--blue)"><b>B</b>POUR check</a>
+<a href="#responsive" style="--c:var(--teal)"><b>C</b>Responsive</a>
+<a href="#reflect"><b>D</b>Reflect on AI</a>
+</div></nav>
+
+<main>
+<section class="band sec" id="big-picture"><div class="wrap">
+<div class="head"><p class="kick" style="--c:var(--muted)">1 · The big picture</p><h2>The order you work in</h2></div>
+<div class="route">
+<a class="stop" href="#big-picture" style="--c:var(--ink)"><span class="n">1</span><b>Pick your idea</b><span>Magazine topic or app purpose</span></a>
+<a class="stop" href="#brand-kit" style="--c:var(--teal)"><span class="n">2</span><b>Build a brand kit</b><span>Name, logo, colors, fonts, voice</span></a>
+<a class="stop" href="#planning" style="--c:var(--blue)"><span class="n">3</span><b>Write planning.md</b><span>Purpose, audience, pages, features</span></a>
+<a class="stop" href="#site-map" style="--c:var(--orange)"><span class="n">4</span><b>Draw the site map</b><span>Use the page list from your plan</span></a>
+<a class="stop" href="#wireframes" style="--c:var(--grey)"><span class="n">5</span><b>Wireframe each page</b><span>One sketch per box on the map</span></a>
+<a class="stop" href="#sketch-lab" style="--c:var(--ink)"><span class="n">6</span><b>Build in Sketch Lab</b><span>Turn each wireframe into a prompt</span></a>
+<a class="stop" href="#responsive" style="--c:var(--grey)"><span class="n">7</span><b>Test and update</b><span>Changed something? Update the plan</span></a>
+</div>
+<h3>Also part of this unit</h3>
+<div class="also">
+<a href="#personas" style="--c:var(--purple)"><small>A · Before step 2</small><b>Know your user</b><span>Personas and a problem statement guide every choice</span></a>
+<a href="#pour" style="--c:var(--blue)"><small>B · After step 6</small><b>Check accessibility</b><span>Run the POUR test on every page the AI builds</span></a>
+<a href="#responsive" style="--c:var(--teal)"><small>C · After step 6</small><b>Test every screen</b><span>Phone, tablet and laptop</span></a>
+<a href="#reflect" style="--c:var(--ink)"><small>D · Every step</small><b>Reflect on AI</b><span>Keep, redirect, correct or override what it makes</span></a>
+</div>
+<h3>Three planning tools</h3>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><p class="kick">The notebook</p><h3>planning.md</h3><p>Your plan written in words: what you're making, who it's for, which pages it has and how it should look.</p><p><b>Think of it like:</b> the recipe card you read before you cook.</p><p class="kick" style="margin:0">Answers what and why</p></div>
+<div class="card" style="--c:var(--orange)"><p class="kick">The map</p><h3>Site map</h3><p>A diagram of every page in your site and how they link together. Boxes are pages, lines are links.</p><p><b>Think of it like:</b> the directory map at a shopping mall.</p><p class="kick" style="margin:0">Answers where</p></div>
+<div class="card" style="--c:var(--grey)"><p class="kick" style="--c:var(--muted)">The blueprint</p><h3>Wireframe</h3><p>A simple box sketch of one page, showing where everything goes. No colors, no real pictures yet.</p><p><b>Think of it like:</b> the floor plan of one room in a house.</p><p class="kick" style="margin:0;--c:var(--muted)">Answers how it looks</p></div>
+</div>
+<div class="dark" style="margin-top:24px"><h3>Why plan if AI does the building?</h3><p style="margin:0">AI builds what you describe, nothing more. A clear plan gives you clear prompts, and clear prompts give you a site that matches your idea. A fuzzy idea gets you random results and a lot of starting over. <b>The goal:</b> a portfolio-ready digital magazine with a defined user, a consistent look and a design process you can explain.</p></div>
+</div></section>
+
+<section class="band sec tint" id="brand-kit" style="--c:var(--teal)"><div class="wrap">
+<div class="head"><p class="kick">Step 2 · The look</p><h2>Brand kit</h2><p>Your brand kit is the rulebook for how your project looks and sounds: its name, logo, colors, fonts and voice. Every page uses the same kit, so the whole site feels like one magazine.</p></div>
+<div class="cols">
+<div>
+<h3 style="margin-top:0">What goes in a brand kit</h3>
+<ol>
+<li><b>Name and tagline:</b> what it's called and a short line about it</li>
+<li><b>Logo:</b> a simple mark that still reads when it's small</li>
+<li><b>Colors:</b> 3 to 5 colors, each with a hex code (like #0F766E) and a job</li>
+<li><b>Fonts:</b> one for headings, one for body text</li>
+<li><b>Image style:</b> what kind of pictures you'll use</li>
+<li><b>Voice:</b> 3 words for how your writing sounds</li>
+</ol>
+<div class="outline" style="border-style:dashed"><b>Why hex codes?</b> "Blue" could mean a hundred colors. A hex code means exactly one, so the AI matches it every time.</div>
+</div>
+<div class="outline" style="background:var(--bg)">
+<p class="kick" style="--c:var(--muted)">Example: Paws &amp; Claws Weekly</p>
+<div class="logo"><svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F766E"/><g fill="#F5B935"><circle cx="20" cy="25" r="7"/><circle cx="10.5" cy="17" r="3.4"/><circle cx="16" cy="10.5" r="3.4"/><circle cx="24" cy="10.5" r="3.4"/><circle cx="29.5" cy="17" r="3.4"/></g></svg><div><b>Paws &amp; Claws Weekly</b><span>Find the pet that fits your life.</span></div></div>
+<div class="sw">
+<div><i style="background:#0F766E"></i><b>Teal · Main</b><code>#0F766E</code></div>
+<div><i style="background:#F5B935"></i><b>Yellow · Accent</b><code>#F5B935</code></div>
+<div><i style="background:#FFFFFF"></i><b>White · Background</b><code>#FFFFFF</code></div>
+<div><i style="background:#1B1F2A"></i><b>Ink · Text</b><code>#1B1F2A</code></div>
+</div>
+<p style="margin-top:16px"><b>Fonts:</b> Fredoka for headings, Nunito for body text<br><b>Image style:</b> bright photos of real pets with kids, outdoors<br><b>Voice:</b> friendly, helpful, upbeat</p>
+</div>
+</div>
+<h3>Building your brand kit in Sketch Lab</h3>
+<div class="steps4" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:8px">
+<div><b>1. Brainstorm</b>Write your topic, audience and 3 mood words before you prompt.</div>
+<div><b>2. Ask for options</b>Have the AI suggest a few choices for each part, not one final answer.</div>
+<div><b>3. You choose</b>Pick or mix the options. Be ready to explain why they fit your audience.</div>
+<div><b>4. Make the sheet</b>Lay out one brand kit page with all 6 parts labeled, like the example.</div>
+<div><b>5. Reuse it</b>Copy the hex codes and fonts into planning.md and every page prompt.</div>
+</div>
+<div class="dark" style="margin-top:24px"><h3>Prompts to try</h3>
+<p class="prompt">"Suggest 3 color palettes for a friendly pet magazine for middle schoolers. Give 4 colors each with hex codes, and say which is for backgrounds, text and buttons."</p>
+<p class="prompt">"Create a simple logo for Paws &amp; Claws Weekly using teal #0F766E and yellow #F5B935. Keep it clear at a small size."</p>
+<p class="prompt" style="margin:0">"Make a one-page brand kit sheet showing my name, tagline, logo, color swatches with hex codes, heading and body fonts, and voice words."</p></div>
+</div></section>
+
+<section class="band sec" id="planning" style="--c:var(--blue)"><div class="wrap">
+<div class="head"><p class="kick">Step 3 · The notebook</p><h2>planning.md</h2><p>A text file where you write your whole plan. The .md stands for Markdown: plain typing plus a few symbols that turn into headings, bullets and checkboxes.</p></div>
+<div class="cols">
+<div>
+<div class="card"><h3>Markdown cheat sheet</h3><div class="scroll"><table><tr><th>Type this</th><th>To get</th></tr><tr><td><code>#</code></td><td>Big heading</td></tr><tr><td><code>##</code></td><td>Section heading</td></tr><tr><td><code>-</code></td><td>Bullet point</td></tr><tr><td><code>- [ ]</code></td><td>Checkbox, not done</td></tr><tr><td><code>- [x]</code></td><td>Checkbox, done</td></tr><tr><td><code>**word**</code></td><td><b>Bold</b> word</td></tr></table></div></div>
+<h3>Your plan answers 7 questions</h3>
+<ol><li><b>Purpose:</b> what is it for?</li><li><b>Audience:</b> who will use it?</li><li><b>Pages:</b> what pages will it have?</li><li><b>Features:</b> what can people do?</li><li><b>Look and feel:</b> copied from your brand kit</li><li><b>AI prompts:</b> what will you ask for?</li><li><b>Progress:</b> what's done, what's next?</li></ol>
+<div class="outline" style="border-style:dashed"><b>It's a living document.</b> Every time you change your mind or finish a step, update planning.md so it always matches your real project.</div>
+</div>
+<div><p class="kick" style="--c:var(--muted)">Example: what students type</p>
+<pre><span class="h"># Project: Paws &amp; Claws Weekly</span>
+
+<span class="h">## Purpose</span>
+A digital magazine that helps students choose the right first pet.
+
+<span class="h">## Audience</span>
+Middle school students and their families.
+
+<span class="h">## Pages</span>
+- Home
+- Articles (Dogs, Cats, Small Pets)
+- Pet Quiz → Quiz Results
+- About Us
+
+<span class="h">## Features</span>
+- Nav bar on every page
+- Article cards with a photo and title
+- A quiz that suggests a pet
+
+<span class="h">## Look and Feel (from my brand kit)</span>
+- Colors: teal #0F766E, yellow #F5B935, white #FFFFFF, ink #1B1F2A
+- Fonts: Fredoka (headings), Nunito (body)
+- Voice: friendly, helpful, upbeat
+
+<span class="h">## AI Prompts I Plan to Use</span>
+- "Build a home page with a nav bar, a big header image and 3 article cards."
+
+<span class="h">## Progress</span>
+- [x] Site map
+- [x] Wireframes
+- [ ] Home page built
+- [ ] Quiz working</pre></div>
+</div>
+</div></section>
+
+<section class="band sec tint" id="site-map" style="--c:var(--orange)"><div class="wrap">
+<div class="head"><p class="kick">Step 4 · The map</p><h2>Site map</h2><p>A picture of every page in your site and how a visitor gets from one to another. <b>Boxes are pages. Lines are links.</b> Copy the page list straight from your planning.md.</p></div>
+<div class="outline" style="background:var(--bg);padding:28px">
+<p class="kick" style="--c:var(--muted)">Example: Paws &amp; Claws Weekly</p>
+<div class="tree">
+<div class="node home">Home</div><div class="trunk"></div>
+<div class="branches">
+<div class="branch"><div class="node">Articles</div><div class="kids"><div class="node leaf">Dogs</div><div class="node leaf">Cats</div><div class="node leaf">Small Pets</div></div></div>
+<div class="branch"><div class="node">Pet Quiz</div><div class="kids"><div class="node leaf">Quiz Results</div></div></div>
+<div class="branch"><div class="node">About Us</div></div>
+</div>
+</div>
+</div>
+<div class="steps4">
+<div><b>1. List</b>Write every page from the Pages section of your planning.md.</div>
+<div><b>2. Top</b>Put Home at the top. Main pages go on the row below it.</div>
+<div><b>3. Connect</b>Draw a line wherever a visitor can click from one page to another.</div>
+<div><b>4. Check</b>Can you trace a path from Home to every page? No dead ends?</div>
+</div>
+<div class="dark" style="margin-top:24px"><b>Golden rule:</b> every box on your site map gets its own wireframe. 8 boxes means 8 wireframes.</div>
+</div></section>
+
+<section class="band sec" id="wireframes" style="--c:var(--muted)"><div class="wrap">
+<div class="head"><p class="kick">Step 5 · The blueprint</p><h2>Wireframes</h2><p>A quick box sketch of one page that shows where each part goes. It's about <b>layout, not looks</b>: grey boxes, an X for pictures, lines for text.</p></div>
+<div class="cols">
+<div class="mock" aria-label="Example Home page wireframe"><div class="bar"></div><div class="in">
+<div class="wf" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>LOGO</span><span style="font-weight:400">Home · Articles · Quiz · About</span><span class="num">1</span></div>
+<div class="wf x" style="height:140px;display:flex;align-items:flex-end"><span style="background:var(--bg);padding:4px 8px">BIG HEADLINE</span><span class="num">2</span></div>
+<div class="wcards" style="position:relative"><div><i class="x"></i>Article title</div><div><i class="x"></i>Article title</div><div><i class="x"></i>Article title</div><span class="num" style="position:absolute;right:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--bg);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span></div>
+<div class="wf" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span>TAKE THE PET QUIZ</span><span style="border:2px solid var(--ink);border-radius:6px;padding:4px 10px">BUTTON</span><span class="num">4</span></div>
+<div class="wf">FOOTER<span class="num">5</span></div>
+</div></div>
+<div>
+<h3 style="margin-top:0">What each part is</h3>
+<ol><li><b>Header and nav bar:</b> logo plus links to the main pages on your site map.</li><li><b>Hero:</b> the big picture and headline people see first.</li><li><b>Article cards:</b> picture, title and a short preview that link to each story.</li><li><b>Call to action:</b> a button that sends people to your quiz or main feature.</li><li><b>Footer:</b> credits, contact info, small links.</li></ol>
+<div class="card">The nav links match the main pages on the site map, and the button leads to Pet Quiz. Your wireframes and site map should always agree.</div>
+</div>
+</div>
+<div class="cols" style="margin-top:24px">
+<div class="outline" style="--c:var(--blue)"><h3 style="margin-top:0;color:var(--blue)">Do</h3><ul style="margin:0"><li>Use plain boxes and labels</li><li>Draw an X where a picture will go</li><li>Use lines for paragraphs of text</li><li>Make one wireframe per page</li></ul></div>
+<div class="outline" style="--c:var(--orange)"><h3 style="margin-top:0;color:var(--orange)">Don't (yet)</h3><ul style="margin:0"><li>Add colors or fonts. Those come from your brand kit</li><li>Add real photos or write full articles</li><li>Spend more than 10 minutes on one sketch</li><li>Worry about it looking pretty</li></ul></div>
+</div>
+</div></section>
+
+<section class="band sec tint" id="sketch-lab" style="--c:var(--blue)"><div class="wrap">
+<div class="head"><p class="kick">Step 6 · Build it</p><h2>From plan to Sketch Lab</h2><p>Your plan becomes your prompts. Build <b>one page at a time</b>, describing each wireframe to the AI from top to bottom.</p></div>
+<h3 style="margin-top:0">The prompt formula</h3>
+<div class="formula">
+<div style="--c:var(--orange)"><b>Which page</b><span>from the site map</span></div><em>+</em>
+<div style="--c:var(--grey)"><b>Layout, top to bottom</b><span>from the wireframe</span></div><em>+</em>
+<div style="--c:var(--blue)"><b>Topic and content</b><span>from planning.md</span></div><em>+</em>
+<div style="--c:var(--teal)"><b>Colors and fonts</b><span>from your brand kit</span></div>
+</div>
+<div class="cols" style="margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+<div class="outline" style="--c:var(--orange);background:var(--bg)"><p class="kick">Too vague</p><p class="prompt">"Make a pet magazine website."</p><p style="margin:0">The AI has to guess everything: how many pages, what goes where, which colors. You'll get something, but probably not your idea.</p></div>
+<div class="outline" style="background:var(--bg)"><p class="kick">Built from the plan</p><p class="prompt" style="margin:0">"Build the Home page for Paws &amp; Claws Weekly, a magazine that helps middle schoolers choose a first pet. At the top, a nav bar with a logo and links to Home, Articles, Quiz and About. Below that, a large header image with the headline 'Find Your Perfect Pet.' Then 3 article cards in a row, each with a photo, title and short preview. Then a button that says 'Take the Pet Quiz.' End with a footer. Use my brand kit: teal #0F766E, yellow #F5B935, white background, Fredoka for headings and Nunito for body text, with a friendly, upbeat voice."</p></div>
+</div>
+<div class="cols" style="margin-top:24px">
+<div><h3 style="margin-top:0">When the result isn't right</h3><ul><li>Hold it next to your wireframe. What's different?</li><li>Ask for one fix at a time: "Move the quiz button above the footer."</li><li>Name the part, using your wireframe labels: "the nav bar," "the article cards."</li><li>If you change the design on purpose, update your wireframe and planning.md too.</li></ul></div>
+<div class="dark"><h3>Before you turn it in</h3><ul class="checks" style="margin:0"><li>Every page on my site map is built</li><li>Every link goes where the site map says</li><li>Each page matches its wireframe, or I explained why it changed</li><li>Every page uses my brand kit's colors, fonts and logo</li><li>planning.md is up to date, with Progress boxes checked</li><li>I checked the AI's text for mistakes and made it my own</li></ul></div>
+</div>
+</div></section>
+
+<section class="band sec" id="personas" style="--c:var(--purple)"><div class="wrap">
+<div class="head"><p class="kick">A · Before step 2 · Know your user</p><h2>Personas and problem statements</h2><p>Designers start with <b>people</b>, not pages. A persona is a made-up but realistic user based on real needs. A problem statement says what that person needs and why. Together they guide every choice you make after this.</p></div>
+<div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+<div class="outline"><p class="kick">Main persona</p><h3 style="margin-top:0">Maya, 12, seventh grader</h3><p><i>"I really want a pet, but I don't know which one would work in our apartment."</i></p>
+<div class="cols" style="gap:14px 20px"><div><b style="color:var(--purple)">About her</b><br>Lives in a small apartment, busy with soccer after school</div><div><b style="color:var(--purple)">Devices</b><br>School Chromebook, her mom's phone</div><div><b style="color:var(--purple)">Needs</b><br>Short, clear articles; a way to compare pets quickly</div><div><b style="color:var(--purple)">Frustrations</b><br>Pet sites are written for adults and assume a house with a yard</div></div></div>
+<div class="card"><p class="kick">Second persona</p><h3 style="margin-top:0">Mr. Alvarez, Maya's dad</h3><p>Reads in Spanish and English, mostly on his phone. Makes the text bigger to read comfortably. Cares most about cost and care time.</p><p style="margin:0"><b>Why add him?</b> Your site will have more than one kind of user. Thinking about language, ability, age and device helps you include people instead of leaving them out.</p></div>
+</div>
+<h3>Write your problem statement</h3>
+<div class="formula"><div><b>[User]</b> needs a way to</div><div><b>[need]</b> because</div><div><b>[insight about them]</b>.</div></div>
+<div class="dark" style="margin-top:14px"><b>Example:</b> Maya, a seventh grader in an apartment, needs a simple way to compare pets that fit small spaces, because most pet websites are written for adults and assume a house with a yard.</div>
+<div class="cols" style="margin-top:24px">
+<div><h3 style="margin-top:0">How Maya shapes the design</h3><ul><li><b>Brand kit:</b> a friendly, upbeat voice for a 12-year-old</li><li><b>Pages:</b> a Small Pets section and a quiz that asks about home size</li><li><b>Wireframes:</b> short article cards, big buttons</li><li><b>Responsive:</b> works on a Chromebook and a phone</li></ul></div>
+<div class="outline" style="border-style:dashed"><h3 style="margin-top:0">Using AI here</h3><p class="prompt">"List 10 needs a 12-year-old might have when choosing a first pet."</p><p style="margin:0">Then check every idea: is it a real need, or a stereotype? AI learns from existing data, so it can repeat assumptions about who users are. Talk to real people when you can.</p></div>
+</div>
+</div></section>
+
+<section class="band sec tint" id="pour" style="--c:var(--blue)"><div class="wrap">
+<div class="head"><p class="kick">B · After step 6 · Check accessibility</p><h2>The POUR check</h2><p>An accessible site works for everyone, including people who are blind or have low vision, can't use a mouse, or read in a second language. POUR is a four-part test. Run it on every page the AI builds.</p></div>
+<div class="pour">
+<div class="outline" style="background:var(--bg);--c:var(--blue)"><div class="letter"><span>P</span><div><b>Perceivable</b>Can everyone see or hear it?</div></div><ul><li>Every image has alt text that describes it</li><li>Text has enough contrast with its background (4.5 to 1)</li><li>Color is never the only clue</li></ul><p class="try"><b>Try it:</b> read each image's alt text aloud with your eyes closed. Do you know what the picture shows?</p></div>
+<div class="outline" style="background:var(--bg);--c:var(--teal)"><div class="letter"><span>O</span><div><b>Operable</b>Can everyone use it?</div></div><ul><li>Every link and button works with the keyboard</li><li>Buttons are big enough to tap</li><li>Links say where they go ("Read about cats," not "Click here")</li></ul><p class="try"><b>Try it:</b> don't touch the mouse. Press Tab to move through the page. Can you reach and use everything?</p></div>
+<div class="outline" style="background:var(--bg);--c:var(--orange)"><div class="letter"><span>U</span><div><b>Understandable</b>Can everyone make sense of it?</div></div><ul><li>Plain, clear language your persona would use</li><li>The nav bar is the same on every page</li><li>Forms and quiz questions have clear labels</li></ul><p class="try"><b>Try it:</b> ask a classmate to find your quiz. Can they do it in 10 seconds without help?</p></div>
+<div class="outline" style="background:var(--bg);--c:var(--purple)"><div class="letter"><span>R</span><div><b>Robust</b>Does it work everywhere?</div></div><ul><li>Works in different browsers and on different devices</li><li>Uses real HTML: headings in order (h1, h2, h3), real buttons and labels</li><li>Screen readers can read it</li></ul><p class="try"><b>Try it:</b> look at the HTML. Is there exactly one h1? Do the headings go in order?</p></div>
+</div>
+<div class="cols" style="margin-top:24px">
+<div class="outline" style="--c:var(--orange);background:var(--bg)"><h3 style="margin-top:0">Catch it in your own brand kit</h3><div class="contrast"><div style="background:#fff;border:2px solid #C9CDD4;color:#F5B935">Yellow text<br><small style="color:#A63A0A">Fails: too light on white</small></div><div style="background:#F5B935;color:#1B1F2A">Ink on yellow<br><small>Passes: use yellow as a background</small></div></div><p style="margin:12px 0 0;font-size:15px">The Paws &amp; Claws yellow works for buttons and backgrounds, but not for text on white.</p></div>
+<div class="dark"><h3>Why AI misses this</h3><p style="margin:0">AI learns from millions of existing websites, and many of them aren't accessible. So it can copy their mistakes: missing alt text, low contrast, "Click here" links. You are the final check.</p></div>
+</div>
+<h3>Fix-it prompts</h3>
+<div class="cols3"><p class="prompt">"Add alt text to every image that describes what it shows."</p><p class="prompt">"Check my text colors for 4.5 to 1 contrast and suggest darker shades that keep my brand look."</p><p class="prompt">"Make sure every button and link can be reached and used with the Tab key."</p></div>
+</div></section>
+
+<section class="band sec" id="responsive" style="--c:var(--teal)"><div class="wrap">
+<div class="head"><p class="kick">C · After step 6 · Test every screen</p><h2>Responsive testing</h2><p>A responsive site rearranges itself to fit any screen. Same content, different layout. Your persona might visit on a phone today and a Chromebook tomorrow.</p></div>
+<div class="devices" aria-label="The same Home page on a phone, a tablet and a laptop">
+<div class="dev"><div class="scr" style="width:120px;height:230px;border-radius:18px"><i></i><i class="hero2"></i><i></i><i></i><i></i></div><b>Phone</b>Cards stack, menu button</div>
+<div class="dev"><div class="scr" style="width:200px;height:260px;border-radius:14px"><i></i><i class="hero2" style="height:70px"></i><div class="g2"><i style="height:50px"></i><i style="height:50px"></i><i style="height:50px"></i></div></div><b>Tablet</b>2 cards per row</div>
+<div class="dev"><div class="scr" style="width:320px;height:200px;border-radius:8px"><i></i><i class="hero2" style="height:60px"></i><div class="g3"><i style="height:60px"></i><i style="height:60px"></i><i style="height:60px"></i></div></div><b>Laptop</b>3 cards per row</div>
+</div>
+<div class="cols" style="margin-top:24px">
+<div><h3 style="margin-top:0">How to test</h3><ol><li>Make your preview or browser window wide, then drag it slowly narrower.</li><li>Watch for the moment something breaks, and write down what broke.</li><li>If you're allowed, open the site on a real phone too.</li><li>Test every page on your site map, not just Home.</li></ol></div>
+<div class="dark"><h3>Every screen size passes if...</h3><ul class="checks" style="margin:0"><li>No sideways scrolling</li><li>Text is readable without zooming in</li><li>Buttons are big enough to tap with a thumb</li><li>Images shrink to fit instead of spilling off the edge</li><li>You can still reach every page from the nav</li></ul></div>
+</div>
+<h3>Fix-it prompts</h3>
+<div class="cols3"><p class="prompt">"Make the article cards stack in one column on screens narrower than 600px."</p><p class="prompt">"On phones, turn the nav links into a menu button that opens a list."</p><p class="prompt">"Make all images resize to fit their container so nothing is wider than the screen."</p></div>
+<p><b>Designer tip:</b> sketch a phone version of your Home wireframe too. Then you can tell the AI exactly what the small-screen layout should be.</p>
+</div></section>
+
+<section class="band sec tint" id="reflect" style="--c:var(--ink)"><div class="wrap">
+<div class="head"><p class="kick" style="--c:var(--muted)">D · Every step · Think about the AI</p><h2>Reflecting on AI output</h2><p>The AI is your partner, but <b>you are the designer</b>. Every time it gives you something, decide what to do with it, and be ready to explain why.</p></div>
+<div class="moves">
+<div style="--c:var(--teal)"><b>Keep</b>It matches your wireframe and brand kit, serves your persona and passes POUR.<span><b>Example:</b> the nav bar came out exactly as planned.</span></div>
+<div style="--c:var(--blue)"><b>Redirect</b>Right idea, wrong direction. Prompt again with more detail.<span><b>Example:</b> "The cards look too formal. Make them friendlier for a 12-year-old."</span></div>
+<div style="--c:var(--orange)"><b>Correct</b>A small mistake. Fix it yourself or ask for one specific change.<span><b>Example:</b> the AI used #0E7A70 instead of your teal #0F766E.</span></div>
+<div style="--c:var(--purple)"><b>Override</b>The AI's choice goes against your user, brand or accessibility. You decide.<span><b>Example:</b> it put light-gray text on white. You change it, even though it "looks modern."</span></div>
+</div>
+<div class="cols" style="margin-top:24px">
+<div><h3 style="margin-top:0">Ask every time</h3><ul><li>Does it match my wireframe and site map?</li><li>Does it use my brand kit?</li><li>Would my persona find it easy and useful?</li><li>Does it pass the POUR check and work on every screen?</li><li>Whose design habits is the AI copying, and who might that leave out?</li></ul></div>
+<div class="dark"><h3>Design journal prompts</h3><ul style="margin:0"><li>One time I overrode the AI was ____ because ____.</li><li>A design pattern the AI suggested that didn't fit my user was ____.</li><li>My best prompt was ____. It worked because ____.</li><li>If I started over, I would ____.</li></ul></div>
+</div>
+<h3>Keep an AI decision log</h3>
+<div class="scroll"><table style="background:var(--bg)"><tr><th>My prompt</th><th>What the AI made</th><th>My move</th><th>Why</th></tr><tr><td>Build the Home page from my wireframe</td><td>Hero image had no alt text</td><td><b style="color:var(--orange)">Correct</b></td><td>Failed Perceivable. Screen reader users wouldn't know what the image shows.</td></tr><tr><td>Add a pet quiz</td><td>Asked about yard size first</td><td><b style="color:var(--purple)">Override</b></td><td>Maya lives in an apartment. I made the first question about home size instead.</td></tr></table></div>
+<p style="margin-top:16px"><b>Portfolio-ready means:</b> you can point to any part of your magazine and explain the decision behind it.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Plan Before You Build · A student guide for the digital magazine project. Paws &amp; Claws Weekly is a sample project used for every example.</div></footer>
+
+</body></html>
