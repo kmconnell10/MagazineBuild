@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paws and Claws Weekly</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&family=Atkinson+Hyperlegible+Mono:wght@400&display=swap">
+<style>
+/* VOICE everyday: a friendly kids' pet magazine, shown as a finished student project
+   IDEA the real magazine built from the guide's brand kit, planning.md, site map and wireframe, with plan notes that can be switched on
+   PICTURE the home page laid out exactly like the wireframe, with drawn pets in teal fields
+   COLOUR brand kit: teal #0F766E, yellow #F5B935, white, ink #1B1F2A; plan tags in the guide's colours
+   TYPE Fredoka headings + Nunito body (brand kit)
+   LAYOUT laptop: nav, hero with illustration, 3 cards, quiz band, footer site map; phone: everything stacks in the same order */
+:root{color-scheme:light;--teal:#0F766E;--teal2:#0B5E58;--yellow:#F5B935;--ink:#1B1F2A;--muted:#4A5160;--paper:#FFFFFF;--mist:#E7F3F1;--sun:#FEF4DC;--line:#D6DCE2;--blue:#1F4FC2;--orange:#A63A0A;--purple:#6D28D9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,5.5vw,60px)}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.bar{background:var(--ink);color:#fff;font-size:15px;padding-block:10px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar button{font:inherit;font-weight:800;background:var(--yellow);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.bar button[aria-pressed=false]{background:#fff}
+.nav{background:var(--teal);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--teal2)}
+.links a[aria-current=page]{background:var(--yellow);color:var(--ink)}
+.note{display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#fff;border:2px dashed var(--c);color:var(--ink);font-size:15px;line-height:1.45}
+.note b{color:var(--c);margin-right:6px}
+body.plan .note{display:block}
+.nav .note{margin:0 0 14px}
+.hero{background:var(--mist)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero p.lead{font-size:20px;max-width:520px;margin-top:16px}
+.art{width:100%;height:auto;display:block}
+.sec{padding-block:clamp(32px,4.5vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 2px 0 var(--line),0 0 0 2px var(--line);display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.card .pic{background:var(--mist);padding:14px 20px 0}
+.card .txt{padding:16px 20px 20px}
+.card h3{color:var(--teal)}
+.card:hover h3,.card:focus-visible h3{text-decoration:underline}
+.cta{background:var(--yellow)}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.crumb{font-size:15px;color:var(--muted);margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
+.facts{background:var(--sun);border-radius:16px;padding:20px 22px}
+.facts h3{margin-bottom:8px}
+.facts ul{margin:0;padding-left:20px}
+.body h2{margin:28px 0 10px}
+.body ul{padding-left:22px}
+.body li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--mist);font-weight:800}
+.pets3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.pet{border-radius:16px;border:2px solid var(--line);padding:18px}
+.pet svg{max-width:180px}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:16px 20px 18px;margin:0 0 18px}
+legend{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;padding:0 6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+.opts input{width:22px;height:22px;accent-color:var(--teal);flex:0 0 22px}
+.opts label:has(input:checked){border-color:var(--teal);background:var(--mist)}
+.err{color:var(--orange);font-weight:800}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;background:var(--mist);border-radius:20px;padding:28px}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swatches div{font-size:14px}
+.swatches i{display:block;height:56px;border-radius:10px;border:2px solid var(--line);margin-bottom:6px}
+pre{background:var(--ink);color:#EEF1F5;border-radius:14px;padding:18px;font:14px/1.55 'Atkinson Hyperlegible Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{border:2px solid var(--line);border-radius:16px;padding:20px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tree{display:flex;flex-direction:column;gap:8px;font-weight:700}
+.tree .row{display:flex;flex-wrap:wrap;gap:8px}
+.tree a{border:2px solid var(--orange);border-radius:10px;padding:6px 12px;text-decoration:none;color:var(--ink);background:#fff}
+.tree a.home{background:var(--orange);color:#fff}
+.tree a.leaf{border-color:var(--ink);font-weight:400}
+.tree a[aria-current=page]{outline:3px solid var(--yellow);outline-offset:2px}
+.tree .indent{padding-left:22px;border-left:2px solid var(--line);margin-left:10px}
+.wf{border:2px solid #8A919E;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:var(--muted)}
+.wf span{border:2px solid #8A919E;border-radius:5px;padding:4px 6px}
+.wf .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+footer{background:var(--ink);color:#E6E9EE;font-size:15px}
+footer .wrap{padding-block:32px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+footer a{color:#fff}
+footer .tree a{background:transparent;color:#fff;border-color:var(--yellow)}
+footer .tree a.home{background:var(--yellow);color:var(--ink)}
+footer .tree a.leaf{border-color:#8A919E}
+footer .tree .indent{border-color:#3A4150}
+@media(max-width:860px){.cards,.pets3{grid-template-columns:minmax(0,1fr)}.hero .wrap,.split,.result,.how,footer .wrap{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="bar pad"><div class="wrap"><span>Sample student project: what a finished digital magazine can look like.</span><button id="planBtn" type="button" aria-pressed="true">Show the plan: on</button></div></div>
+
+<header class="nav pad"><div class="wrap">
+<a class="brand" href="#home"><span id="logoSlot"></span>Paws &amp; Claws Weekly</a>
+<nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#articles">Articles</a><a href="#quiz">Pet Quiz</a><a href="#about">About Us</a></nav>
+</div>
+<div class="wrap"><p class="note" style="--c:#0F766E"><b>Brand kit + Wireframe part 1</b>Teal nav bar, paw logo and Fredoka name. The four links are the main pages on the site map, so they are the same on every page.</p></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="pad"><div class="wrap">
+<div><p style="font-family:Fredoka,sans-serif;font-size:20px;color:#fff;margin-bottom:12px">Site map</p><div class="tree" id="footMap"></div></div>
+<div><p><b style="color:#fff">Paws &amp; Claws Weekly</b><br>Find the pet that fits your life.</p><p>A sample magazine for the Plan Before You Build unit. Every page, link and color follows the brand kit, planning.md, site map and wireframes shown on the About Us page.</p><p class="note" style="--c:#4A5160"><b>Wireframe part 5</b>Footer with credits and small links.</p></div>
+</div></footer>
+
+<script>
+{
+const ink='#1B1F2A',teal='#0F766E',yel='#F5B935';
+const paw=(s,bg,fg)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${bg}"/><g fill="${fg}"><circle cx="20" cy="25" r="7"/><circle cx="10.5" cy="17" r="3.4"/><circle cx="16" cy="10.5" r="3.4"/><circle cx="24" cy="10.5" r="3.4"/><circle cx="29.5" cy="17" r="3.4"/></g></svg>`;
+document.getElementById('logoSlot').innerHTML=paw(44,yel,teal);
+const ground=(c)=>`<ellipse cx="100" cy="132" rx="84" ry="8" fill="${c}" opacity=".18"/>`;
+const pets={
+dog:(label)=>`<svg class="art" viewBox="0 0 200 140" role="img" aria-label="${label}">${ground(ink)}<path transform="translate(-188 -98) scale(2.6)" d="M94 54c8-3 20-1 28-2c3-1 4-4 6-6q0-2 2-4q1 2 3 5c2 1 5 3 9 4q1 1-1 3q-5 0-9 1c-2 3-3 6-5 10q0 3-2 5c3 4 5 9 6 13l3 1h-6c-2-4-4-9-7-13c-5 1-12-1-17-5q1 4-3 7c-2 2-5 3-6 5c-1 2-2 4-2 6h-5c0-3 1-5 3-8c-1-4-3-8-1-12q0-3 2-5c-5-2-9-7-10-14c3 4 7 8 12 9zm28 14q0 9-4 16h-4q2-8 1-16zm-18-1c2 5 1 9 2 12l4 5h-5l-5-6-2-11z" fill="${ink}"/><circle cx="160" cy="22" r="10" fill="${yel}"/></svg>`,
+cat:(label)=>`<svg class="art" viewBox="0 0 200 140" role="img" aria-label="${label}">${ground(ink)}<path d="M128 118 C170 118 176 74 152 66" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><ellipse cx="100" cy="100" rx="36" ry="32" fill="${ink}"/><circle cx="100" cy="56" r="25" fill="${ink}"/><path d="M78 46 L82 20 L96 36Z M122 46 L118 20 L104 36Z" fill="${ink}"/><circle cx="91" cy="54" r="4" fill="${yel}"/><circle cx="109" cy="54" r="4" fill="${yel}"/><path d="M84 128h14M102 128h14" stroke="${ink}" stroke-width="8" stroke-linecap="round"/></svg>`,
+guinea:(label)=>`<svg class="art" viewBox="0 0 200 140" role="img" aria-label="${label}">${ground(ink)}<ellipse cx="96" cy="96" rx="62" ry="34" fill="${ink}"/><ellipse cx="146" cy="88" rx="30" ry="26" fill="${ink}"/><path d="M60 72 q20 -14 44 -6" fill="none" stroke="${yel}" stroke-width="7" stroke-linecap="round"/><circle cx="140" cy="64" r="8" fill="${ink}"/><circle cx="156" cy="82" r="4" fill="${yel}"/><circle cx="174" cy="94" r="3" fill="${yel}"/><path d="M70 128v-6M120 128v-6" stroke="${ink}" stroke-width="8" stroke-linecap="round"/></svg>`,
+hamster:(label)=>`<svg class="art" viewBox="0 0 200 140" role="img" aria-label="${label}">${ground(ink)}<circle cx="100" cy="88" r="42" fill="${ink}"/><circle cx="74" cy="50" r="11" fill="${ink}"/><circle cx="126" cy="50" r="11" fill="${ink}"/><circle cx="74" cy="50" r="5" fill="${yel}"/><circle cx="126" cy="50" r="5" fill="${yel}"/><ellipse cx="100" cy="100" rx="22" ry="18" fill="${yel}" opacity=".9"/><circle cx="88" cy="76" r="4" fill="${yel}"/><circle cx="112" cy="76" r="4" fill="${yel}"/></svg>`,
+rabbit:(label)=>`<svg class="art" viewBox="0 0 200 140" role="img" aria-label="${label}">${ground(ink)}<ellipse cx="92" cy="98" rx="46" ry="32" fill="${ink}"/><circle cx="134" cy="76" r="22" fill="${ink}"/><ellipse cx="128" cy="36" rx="8" ry="28" fill="${ink}" transform="rotate(-12 128 36)"/><ellipse cx="146" cy="38" rx="8" ry="26" fill="${ink}" transform="rotate(10 146 38)"/><circle cx="48" cy="96" r="10" fill="${yel}"/><circle cx="140" cy="72" r="4" fill="${yel}"/></svg>`};
+const hero=`<svg class="art" viewBox="0 0 420 300" role="img" aria-label="A dog and a cat sitting together on a rug by a sunny window"><rect x="230" y="20" width="160" height="120" rx="12" fill="#fff"/><path d="M310 20v120M230 80h160" stroke="${teal}" stroke-width="6"/><circle cx="350" cy="52" r="18" fill="${yel}"/><ellipse cx="210" cy="272" rx="190" ry="20" fill="${yel}"/><g transform="translate(20 70) scale(1.25)">${pets.dog('').replace(/<svg[^>]*>|<\/svg>/g,'')}</g><g transform="translate(200 120) scale(1)">${pets.cat('').replace(/<svg[^>]*>|<\/svg>/g,'')}</g></svg>`;
+const note=(c,t,x)=>`<p class="note" style="--c:${c}"><b>${t}</b>${x}</p>`;
+const B='#0F766E',P='#1F4FC2',M='#A63A0A',W='#4A5160',U='#6D28D9';
+const mapHTML=(cur)=>{const a=(h,t,cl)=>`<a href="#${h}" class="${cl||''}"${cur===h?' aria-current="page"':''}>${t}</a>`;return `<div class="row">${a('home','Home','home')}</div><div class="indent tree"><div class="row">${a('articles','Articles')}</div><div class="indent row">${a('dogs','Dogs','leaf')}${a('cats','Cats','leaf')}${a('small-pets','Small Pets','leaf')}</div><div class="row">${a('quiz','Pet Quiz')}</div><div class="indent row">${a('results','Quiz Results','leaf')}</div><div class="row">${a('about','About Us')}</div></div>`;};
+const qs=[
+{id:'home',q:'What kind of home do you live in?',o:['An apartment','A house with a small yard','A house with a big yard'],w:[{dog:0,cat:2,guinea:2,hamster:2},{dog:1,cat:2,guinea:2,hamster:1},{dog:3,cat:1,guinea:1,hamster:1}]},
+{id:'time',q:'How much time could your family spend on a pet each day?',o:['Under 30 minutes','30 to 60 minutes','More than an hour'],w:[{dog:0,cat:1,guinea:0,hamster:3},{dog:0,cat:2,guinea:3,hamster:1},{dog:3,cat:1,guinea:2,hamster:0}]},
+{id:'love',q:'What would you love most about a pet?',o:['Cuddles and going on walks','A pet that does its own thing','Watching it and gentle handling'],w:[{dog:3,cat:1,guinea:1,hamster:0},{dog:0,cat:3,guinea:0,hamster:2},{dog:0,cat:0,guinea:3,hamster:2}]},
+{id:'allergy',q:'Does anyone at home have pet allergies?',o:['Yes','No','Not sure'],w:[{dog:-1,cat:-2,guinea:0,hamster:1},{dog:0,cat:0,guinea:0,hamster:0},{dog:0,cat:-1,guinea:0,hamster:0}]}];
+const res={
+dog:{name:'A dog',page:'dogs',pic:'dog',why:'You have time for daily walks and you want a pet to play and cuddle with.'},
+cat:{name:'A cat',page:'cats',pic:'cat',why:'A cat is happy indoors, likes some time on its own and still loves to play.'},
+guinea:{name:'A pair of guinea pigs',page:'small-pets',pic:'guinea',why:'Guinea pigs fit in an apartment, enjoy gentle handling and are fun to watch together.'},
+hamster:{name:'A hamster',page:'small-pets',pic:'hamster',why:'A hamster needs the least daily time and lives in one big cage.'}};
+let answers=null;
+const pages={
+home:()=>`<section class="hero pad"><div class="wrap"><div>${note(M,'Site map: Home','The start page. Every other page is one or two clicks from here.')}<h1>Find your perfect pet</h1><p class="lead">Short, friendly guides for kids choosing a first pet, for homes of every size.</p><a class="btn" href="#articles">Read the guides</a>${note(W,'Wireframe part 2: hero','The big picture and headline people see first.')}</div><div>${hero}</div></div></section>
+<section class="sec pad"><div class="wrap"><h2 style="margin-bottom:8px">This week's guides</h2><p style="color:var(--muted)">Pick a pet to learn what it needs every day.</p>${note(W,'Wireframe part 3: article cards','Picture, title and a short preview. Each card links to its page under Articles on the site map.')}${note(U,'Persona: Maya','She wants short articles she can compare quickly, so each card has one clear line.')}<div class="cards">
+<a class="card" href="#dogs"><div class="pic">${pets.dog('A dog standing in profile')}</div><div class="txt"><h3>Dogs</h3><p style="margin:0">Daily walks, training and lots of love. Is your family ready?</p></div></a>
+<a class="card" href="#cats"><div class="pic">${pets.cat('A cat sitting with its tail curled')}</div><div class="txt"><h3>Cats</h3><p style="margin:0">Happy indoors, playful and a little independent.</p></div></a>
+<a class="card" href="#small-pets"><div class="pic">${pets.guinea('A guinea pig in profile')}</div><div class="txt"><h3>Small pets</h3><p style="margin:0">Guinea pigs, hamsters and rabbits for smaller homes.</p></div></a>
+</div></div></section>
+<section class="cta pad"><div class="wrap"><div><h2>Not sure which pet fits?</h2><p style="margin:6px 0 0;font-size:19px">Answer 4 quick questions and get a match.</p></div><a class="btn" href="#quiz">Take the pet quiz</a></div><div class="wrap">${note(W,'Wireframe part 4: call to action','The button leads to Pet Quiz, just like the wireframe.')}${note(P,'POUR: Perceivable','Yellow #F5B935 is only a background here, with ink text on it. Yellow text on white would fail the contrast check.')}<div style="height:12px"></div></div></section>`,
+articles:()=>`<section class="sec pad"><div class="wrap"><p class="crumb">Home › Articles</p><h1>Pet guides</h1><p class="lead" style="font-size:20px;margin-top:12px;max-width:680px">Every guide covers what the pet needs each day, how it fits a smaller home and how long it usually lives.</p>${note(M,'Site map: Articles','This section opens into three pages: Dogs, Cats and Small Pets.')}<div class="cards" style="margin-top:20px">
+<a class="card" href="#dogs"><div class="pic">${pets.dog('A dog standing in profile')}</div><div class="txt"><h3>Dogs</h3><p style="margin:0">Walks, training and play every day.</p></div></a>
+<a class="card" href="#cats"><div class="pic">${pets.cat('A cat sitting with its tail curled')}</div><div class="txt"><h3>Cats</h3><p style="margin:0">Indoor-friendly and playful.</p></div></a>
+<a class="card" href="#small-pets"><div class="pic">${pets.hamster('A round hamster with big cheeks')}</div><div class="txt"><h3>Small pets</h3><p style="margin:0">Guinea pigs, hamsters and rabbits.</p></div></a></div>
+<h2 style="margin:40px 0 8px">Compare at a glance</h2>${note(P,'planning.md: Features','The plan asked for a quick way to compare pets, because that is what Maya needs.')}<div class="scroll"><table><tr><th>Pet</th><th>Daily care time</th><th>Space needed</th><th>Usually lives</th><th>Apartment?</th></tr>
+<tr><td><b>Dog</b></td><td>1 to 2 hours</td><td>Room to play, plus daily walks</td><td>About 10 to 13 years</td><td>Some dogs</td></tr>
+<tr><td><b>Cat</b></td><td>About 30 minutes</td><td>Small, with places to climb</td><td>About 12 to 18 years</td><td>Yes</td></tr>
+<tr><td><b>Guinea pigs</b></td><td>About 30 minutes</td><td>A large cage for two</td><td>About 5 to 7 years</td><td>Yes</td></tr>
+<tr><td><b>Hamster</b></td><td>15 to 20 minutes</td><td>One big cage</td><td>About 2 to 3 years</td><td>Yes</td></tr>
+<tr><td><b>Rabbit</b></td><td>About 1 hour</td><td>Space to hop every day</td><td>About 8 to 12 years</td><td>With room to hop</td></tr></table></div><p style="font-size:15px;color:var(--muted);margin-top:10px">Times and lifespans are typical ranges. Every animal is different, so ask a vet or animal shelter.</p></div></section>`,
+dogs:()=>article('Dogs','dog','A dog standing in profile','Dogs are loyal, playful and need someone to care for them every single day.',[['What a dog needs',['Walks every day, often two or more','Food, fresh water and a cozy bed','Training with treats and patience','Checkups and vaccines at the vet']],['Dogs in apartments',['Smaller or calmer dogs often do well','Neighbors can hear barking, so training matters','No yard means more walks, not fewer']],['Is a dog right for you?',['Someone can walk the dog every day','Your whole family agrees','You are ready for 10 or more years of care']]],['Usually lives about 10 to 13 years','Needs 1 to 2 hours of care a day','Great for active families'],'cats',null),
+cats:()=>article('Cats','cat','A cat sitting with its tail curled','Cats are curious and playful, and many are happy living indoors.',[['What a cat needs',['A litter box cleaned every day','A scratching post so furniture stays safe','Food, fresh water and play every day','Checkups at the vet']],['Cats in apartments',['Cats often do well indoors','Give them high places to climb','A window perch keeps them busy']],['Good to know',['Some people are allergic to cats','Spend time with a cat before deciding']]],['Usually lives about 12 to 18 years','Needs about 30 minutes of care a day','Good for smaller homes'],'small-pets','dogs'),
+'small-pets':()=>`<section class="sec pad"><div class="wrap"><p class="crumb"><a href="#articles">Articles</a> › Small Pets</p><h1>Small pets</h1><p class="lead" style="font-size:20px;margin-top:12px;max-width:680px">Small pets can be a great first pet for smaller homes, but they still need care every day.</p>${note(M,'Site map: Small Pets','This got its own page because the persona, Maya, lives in an apartment.')}<div class="pets3">
+<div class="pet">${pets.guinea('A guinea pig in profile')}<h3 style="margin:10px 0 8px">Guinea pigs</h3><ul style="padding-left:20px;margin:0"><li>Happiest in pairs</li><li>Eat hay all day, plus fresh veggies</li><li>Need vitamin C from their food</li><li>Usually live about 5 to 7 years</li></ul></div>
+<div class="pet">${pets.hamster('A round hamster with big cheeks')}<h3 style="margin:10px 0 8px">Hamsters</h3><ul style="padding-left:20px;margin:0"><li>Awake mostly at night</li><li>Syrian hamsters live alone</li><li>Need a big cage, a wheel and deep bedding</li><li>Usually live about 2 to 3 years</li></ul></div>
+<div class="pet">${pets.rabbit('A rabbit with long ears')}<h3 style="margin:10px 0 8px">Rabbits</h3><ul style="padding-left:20px;margin:0"><li>Need room to hop every day</li><li>Hay is most of their diet</li><li>Can learn to use a litter box</li><li>Usually live about 8 to 12 years</li></ul></div></div>
+<div class="next"><a class="btn ghost" href="#cats">Back: Cats</a><a class="btn" href="#quiz">Take the pet quiz</a></div></div></section>`,
+quiz:()=>`<section class="sec pad"><div class="wrap" style="max-width:900px"><p class="crumb">Home › Pet Quiz</p><h1>Which pet fits you?</h1><p class="lead" style="font-size:20px;margin-top:12px">Answer all 4 questions, then see your match.</p>${note(U,'AI decision log: Override','The AI first asked about yard size. Maya lives in an apartment, so the first question asks about home size instead.')}<form id="quizForm" novalidate>${qs.map((q,i)=>`<fieldset><legend>${i+1}. ${q.q}</legend><div class="opts">${q.o.map((o,j)=>`<label><input type="radio" name="${q.id}" id="${q.id}-${j}" value="${j}"${answers&&answers[i]===j?' checked':''}>${o}</label>`).join('')}</div></fieldset>`).join('')}<p class="err" id="quizErr" hidden>Please answer all 4 questions.</p><button class="btn" type="submit">See my match</button></form></div></section>`,
+results:()=>{if(!answers)return `<section class="sec pad"><div class="wrap"><p class="crumb"><a href="#quiz">Pet Quiz</a> › Quiz Results</p><h1>Your match</h1><p style="font-size:20px;margin-top:12px">Take the quiz first, then your match shows up here.</p><a class="btn" href="#quiz">Take the pet quiz</a>${note(M,'Site map: Quiz Results','A page under Pet Quiz.')}</div></section>`;
+const tot={dog:0,cat:0,guinea:0,hamster:0};answers.forEach((a,i)=>{const w=qs[i].w[a];for(const k in w)tot[k]+=w[k];});
+const best=['guinea','cat','hamster','dog'].reduce((b,k)=>tot[k]>tot[b]?k:b,'guinea');const r=res[best];
+return `<section class="sec pad"><div class="wrap"><p class="crumb"><a href="#quiz">Pet Quiz</a> › Quiz Results</p>${note(M,'Site map: Quiz Results','A page under Pet Quiz.')}<div class="result"><div>${pets[r.pic](r.name)}</div><div><p style="font-weight:800;color:var(--teal);margin-bottom:6px">Your match</p><h1>${r.name}</h1><p style="font-size:19px;margin-top:12px">${r.why}</p>${answers[3]!==1?'<p><b>Allergies:</b> spend time around the animal first, and ask a doctor if you are not sure.</p>':''}<p>Talk with your family, and visit an animal shelter to meet animals before you decide.</p><div class="next" style="justify-content:flex-start"><a class="btn" href="#${r.page}">Read the guide</a><a class="btn ghost" href="#quiz">Change my answers</a></div></div></div></div></section>`;},
+about:()=>`<section class="sec pad"><div class="wrap"><p class="crumb">Home › About Us</p><h1>About us</h1><p class="lead" style="font-size:20px;margin-top:12px;max-width:720px">Paws &amp; Claws Weekly is a sample digital magazine. It shows how a brand kit, a planning.md file, a site map and wireframes turn into a finished web app.</p>
+<h2 style="margin:36px 0 16px">How we made this magazine</h2><div class="how">
+<div class="box"><span class="tag" style="--c:${U}">Our user</span><h3 style="margin-bottom:8px">Maya, 12, seventh grader</h3><p>Lives in a small apartment and wants a first pet. She needs short, clear articles and a quick way to compare pets.</p><p style="margin:0"><b>Problem statement:</b> Maya needs a simple way to compare pets that fit small spaces, because most pet websites are written for adults and assume a house with a yard.</p></div>
+<div class="box"><span class="tag" style="--c:${B}">Brand kit</span><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${paw(56,teal,yel)}<div><b style="font-family:Fredoka,sans-serif;font-size:22px;color:var(--teal)">Paws &amp; Claws Weekly</b><br>Find the pet that fits your life.</div></div><div class="swatches"><div><i style="background:#0F766E"></i>Teal · Main<br>#0F766E</div><div><i style="background:#F5B935"></i>Yellow · Accent<br>#F5B935</div><div><i style="background:#FFFFFF"></i>White · Background<br>#FFFFFF</div><div><i style="background:#1B1F2A"></i>Ink · Text<br>#1B1F2A</div></div><p style="margin:12px 0 0"><b>Fonts:</b> <span style="font-family:Fredoka,sans-serif">Fredoka</span> for headings, Nunito for body text. <b>Voice:</b> friendly, helpful, upbeat.</p></div>
+<div class="box"><span class="tag" style="--c:${P}">planning.md</span><pre># Project: Paws &amp; Claws Weekly
+
+## Purpose
+A digital magazine that helps students choose the right first pet.
+
+## Pages
+- Home
+- Articles (Dogs, Cats, Small Pets)
+- Pet Quiz → Quiz Results
+- About Us
+
+## Features
+- Nav bar on every page
+- Article cards with a photo and title
+- A quiz that suggests a pet
+
+## Progress
+- [x] Brand kit  - [x] Site map
+- [x] Wireframes - [x] All 8 pages built</pre></div>
+<div class="box"><span class="tag" style="--c:${M}">Site map</span><p>8 pages. Click any box to visit it.</p><div class="tree">${mapHTML('about')}</div></div>
+<div class="box" style="grid-column:1/-1"><span class="tag" style="--c:${W}">Wireframe → finished page</span><div class="how" style="align-items:center"><div class="wf" aria-label="Home page wireframe"><span>1 LOGO · Home · Articles · Quiz · About</span><span style="height:70px">2 BIG HEADLINE + PICTURE</span><div class="g3"><span style="height:54px">3 Article</span><span style="height:54px">3 Article</span><span style="height:54px">3 Article</span></div><span>4 TAKE THE PET QUIZ · BUTTON</span><span>5 FOOTER</span></div><div><p>The Home page follows its wireframe part by part: nav bar, hero, three article cards, a quiz button and a footer. Then the brand kit added the colors, fonts and logo.</p><p style="margin:0">Turn on <b>Show the plan</b> at the top and go to <a href="#home">Home</a> to see each part labeled.</p></div></div></div>
+</div></div></section>`};
+function article(t,pic,alt,lead,secs,facts,next,prev){return `<section class="sec pad"><div class="wrap"><p class="crumb"><a href="#articles">Articles</a> › ${t}</p>${note(M,'Site map: '+t,'A page under Articles. It links back to Articles and on to the next guide.')}<div class="split"><div class="body"><h1>${t}</h1><p style="font-size:20px;margin-top:12px">${lead}</p>${secs.map(s=>`<h2>${s[0]}</h2><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div><div><div style="background:var(--mist);border-radius:18px;padding:18px 20px 0">${pets[pic](alt)}</div>${note(P,'POUR: Perceivable','Every drawing has alt text that says what it shows.')}<div class="facts" style="margin-top:16px"><h3>Quick facts</h3><ul>${facts.map(f=>`<li>${f}</li>`).join('')}</ul></div></div></div><div class="next">${prev?`<a class="btn ghost" href="#${prev}">Back: ${prev[0].toUpperCase()+prev.slice(1)}</a>`:'<a class="btn ghost" href="#articles">All guides</a>'}<a class="btn" href="#${next}">Next: ${next==='small-pets'?'Small pets':next[0].toUpperCase()+next.slice(1)}</a></div></div></section>`;}
+const app=document.getElementById('app'),foot=document.getElementById('footMap');
+const navFor={home:'home',articles:'articles',dogs:'articles',cats:'articles','small-pets':'articles',quiz:'quiz',results:'quiz',about:'about'};
+function render(){const h=(location.hash||'#home').slice(1),k=pages[h]?h:'home';app.innerHTML=pages[k]();foot.innerHTML=mapHTML(k);
+document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+navFor[k])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+const f=document.getElementById('quizForm');if(f)f.addEventListener('submit',e=>{e.preventDefault();const a=qs.map(q=>{const c=f.querySelector(`input[name="${q.id}"]:checked`);return c?Number(c.value):null;});if(a.includes(null)){document.getElementById('quizErr').hidden=false;return;}answers=a;location.hash='results';});
+window.scrollTo(0,0);}
+window.addEventListener('hashchange',render);
+const btn=document.getElementById('planBtn');
+let plan=true;try{plan=localStorage.getItem('pcw-plan')!=='off';}catch(e){}
+const setPlan=()=>{document.body.classList.toggle('plan',plan);btn.setAttribute('aria-pressed',String(plan));btn.textContent='Show the plan: '+(plan?'on':'off');};
+btn.addEventListener('click',()=>{plan=!plan;setPlan();try{localStorage.setItem('pcw-plan',plan?'on':'off');}catch(e){}});
+setPlan();render();
+}
+</script>
+</body>
+</html>
